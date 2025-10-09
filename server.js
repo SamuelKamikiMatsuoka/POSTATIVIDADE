@@ -1,32 +1,18 @@
 
-import express from 'express';
+const express = require('express');
 const app = express();
-const porta = 8080; 
-
-
-app.use(express.json());
-
-
+const PORT = 8081;
 app.post('/mensagem', (req, res) => {
-  const { nome, idade, time } = req.body;
+    try {
+        const { nomeUser, idadeUser, timeUSer } = req.body;
+        console.log(nome, idade, time);
+        res.status(201).json({ message: `Ola ${nomeUser}, Você tem ${idadeUser} anos e torce para o ${timeUser}!`});
 
-try {
-    if (!nome || !idade || !time) {
-    return res.status(400).json({ error: 'Todos os dados (nome, idade, time) são obrigatórios.' });
-    
-} catch (error) {
-     res.status(200).json({ mensagem: frase });
-}
-  
-  const frase = `Olá, ${nome}! Você tem ${idade} anos e torce para o ${time}!`;
-
-
-}
-});
-
-
-app.listen(porta, () => {
-  console.log(`Servidor rodando em http://localhost:${porta}`);
-});
-
-
+    } catch (error) {
+       console.error(error);
+        res.status(500).json({ message: 'Ocorreu um erro ao processar', errorMessage: error.message}) 
+    }
+})
+app.listen(PORT, () => {
+    console.log(`Server rodando na: http://localhost:${PORT}`);
+})
