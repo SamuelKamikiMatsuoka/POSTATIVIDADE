@@ -1,10 +1,10 @@
-const express = require('express');
+const express = require("express");
 const app = express();
 const PORT = 8080;
 
-app.use(express.json())
+app.use(express.json());
 
-app.post('/login', (req, res) => {
+app.post("/login", (req, res) => {
   try {
     const { usuario, senha } = req.body;
     console.log(usuario, senha);
@@ -15,9 +15,12 @@ app.post('/login', (req, res) => {
     }
   } catch (error) {
     console.error(error);
-    res.status(500).json({ message: 'Erro inesperado na requisição', errorMessage: error.message })
+    res.status(500).json({
+      message: "Erro inesperado na requisição",
+      errorMessage: error.message,
+    });
   }
-})
+});
 app.listen(PORT, () => {
   console.log(`Rodando o servidor na porta: http://localhost:${PORT}`);
-})
+});
