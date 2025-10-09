@@ -47,3 +47,17 @@ app.post("/soma", (req, res) => {
 app.listen(PORT, () => {
   console.log(` Servidor rodando no http://localhost:${PORT}`);
 });
+
+
+
+// Como funciona o método map()
+// Itera sobre cada elemento: O map() percorre cada item do array original. 
+// Aplica uma função de transformação: Para cada elemento, ele executa uma função (um "callback") definida pelo desenvolvedor. 
+// Retorna um novo array: Os valores retornados por essa função para cada elemento são coletados em um novo array, que é o resultado do map(). 
+
+
+
+
+// const numeros = [1, 2, 3];
+// const dobras = numeros.map(numero => numero * 2);
+// dobras será [2, 4, 6]
