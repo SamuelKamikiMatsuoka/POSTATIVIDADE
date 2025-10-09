@@ -1,36 +1,42 @@
 const express = require("express");
 const app = express();
-const PORT = 8080;
+const PORT = 3002;
 
 app.use(express.json());
 
-app.post("/mensagem", (req, res) => {
+app.post("/soma", (req, res) => {
   try {
-    const { nomePessoa, idadePessoa, timeFavorito } = req.body;
+    const { numero1, numero2, numero3 } = req.body;
 
-    if (!nomePessoa || !idadePessoa || !timeFavorito) {
+    const numerosParaSomar = [
+      { nome: "numero1", valor: numero1 },
+      { nome: "numero2", valor: numero2 },
+      { nome: "numero3", valor: numero3 },
+    ];
+
+    const camposInvalidos = numerosParaSomar.filter(
+      (item) => isNaN(item.valor) || isNaN(item.valor)
+    );
+
+    if (camposInvalidos.length > 0) {
+      const nomesCamposInvalidos = camposInvalidos.map((item) => item.nome);
+
       return res.status(400).json({
-        error: "Dados Incompletos",
-        mensagem:
-          'Por favor envie "nomePessoa", "idadePessoa" e "timeFavorito" no corpo da requisição.',
+        erro: "Valores Inválidos",
+        mensagem: "Todos os campos devem ser valores numéricos válidos.",
+        camposComProblema: nomesCamposInvalidos,
       });
     }
 
-    if ( isNaN(idadePessoa)  || idadePessoa < 0) {
-      return res.status(400).json({
-        error: "tipo de dado não valido",
-        mensagem: 'O campo "idadePessoa" deve ser um número positivo.',
-      });
-    }
-
-    const frasePersonalizada = `Olá, ${nomePessoa}! Você tem ${idadePessoa} anos e torce para o ${timeFavorito}!`;
+    const resultadoSoma = numero1 + numero2 + numero3;
 
     res.status(200).json({
       status: "Sucesso",
-      mensagem: frasePersonalizada,
+      mensagem: "Soma realizada com êxito.",
+      resultado: resultadoSoma,
     });
   } catch (error) {
-    console.error("Erro na rota /mensagem:", error.message);
+    console.error("Erro na rota /soma:", error.message);
     res.status(500).json({
       error: "Erro Interno do Servidor",
       detalhe: error.message,
@@ -39,5 +45,5 @@ app.post("/mensagem", (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(` Servidor rodando no http://localhost:${PORT}`);
+  console.log(`[Projeto 2] Servidor rodando em http://localhost:${PORT}`);
 });
