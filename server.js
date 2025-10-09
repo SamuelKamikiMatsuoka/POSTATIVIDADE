@@ -1,6 +1,6 @@
 const express = require("express");
 const app = express();
-const PORT = 3002;
+const PORT = 8080;
 
 app.use(express.json());
 
@@ -22,7 +22,7 @@ app.post("/soma", (req, res) => {
       const nomesCamposInvalidos = camposInvalidos.map((item) => item.nome);
 
       return res.status(400).json({
-        erro: "Valores Inválidos",
+        error: "Valores Inválidos",
         mensagem: "Todos os campos devem ser valores numéricos válidos.",
         camposComProblema: nomesCamposInvalidos,
       });
