@@ -57,7 +57,7 @@ app.listen(PORT, () => {
 
 
 
-
+// EXEMPLO !!!!
 // const numeros = [1, 2, 3];
 // const dobras = numeros.map(numero => numero * 2);
 // dobras será [2, 4, 6]
