@@ -23,11 +23,11 @@ app.post("/mensagem", (req, res) => {
       });
     }
 
-    const frasePersonalizada = `Olá, ${nomePessoa}! Você tem ${idadePessoa} anos e torce para o ${timeFavorito}!`;
+   
 
     res.status(200).json({
       status: "Sucesso",
-      mensagem: frasePersonalizada,
+      mensagem:`Olá, ${nomePessoa}! Você tem ${idadePessoa} anos e torce para o ${timeFavorito}!`
     });
   } catch (error) {
     console.error("Erro na rota /mensagem:", error.message);
