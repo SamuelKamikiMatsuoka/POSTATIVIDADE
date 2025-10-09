@@ -14,7 +14,7 @@ app.post("/soma", (req, res) => {
       { nome: "numero3", valor: numero3 },
     ];
 
-    const camposInvalidos = numerosParaSomar.filter(
+    const camposInvalidos = numerosParaSomar.(
       (item) => isNaN(item.valor) || isNaN(item.valor)
     );
 
