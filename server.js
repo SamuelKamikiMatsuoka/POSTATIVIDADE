@@ -1,36 +1,43 @@
-const express = require('express');
+const express = require("express");
 const app = express();
-const PORT = 8081;
+const PORT = 8080;
 
-app.use(express.json())
-async function validaçao(pNumUm, pNumDois) {
-    try {
-        if (isNaN(pNumUm) || isNaN(pNumDois)) {
-            throw new Error("Os valores digitados são inválidos")
-        }
-        const numero1 = parseFloat(pNumUm);
-        const numero2 = parseFloat(pNumDois);
-        const numero3 = parseFloat(pNumDois);
-        return { numero1, numero2, numero3};
-    } catch (error) {
-        throw new Error(error)
+app.use(express.json());
+
+app.post("/mensagem", (req, res) => {
+  try {
+    const { nomePessoa, idadePessoa, timeFavorito } = req.body;
+
+    if (!nomePessoa || !idadePessoa || !timeFavorito) {
+      return res.status(400).json({
+        error: "Dados Incompletos",
+        mensagem:
+          'Por favor, envie "nomePessoa", "idadePessoa" e "timeFavorito" no corpo da requisição.',
+      });
     }
-}
 
-app.post('/soma', (req, res) => {
-    try {
-        const { numero1, numero2, numero3 } = req.body;
-        console.log(numero1, numero2, numero3);
-        let resultado;
-        resultado = numero1 + numero2 + numero3
-        console.log(resultado)
-        res.status(201).json({ message: `${resultado}`});
-
-    } catch (error) {
-       console.error(error);
-        res.status(500).json({ message: 'Ocorreu um erro ao processar', errorMessage: error.message}) 
+    if ( isNaN(idadePessoa)  || idadePessoa < 0) {
+      return res.status(400).json({
+        error: "Tipo de Dado Inválido",
+        mensagem: 'O campo "idadePessoa" deve ser um número positivo.',
+      });
     }
-})
+
+    const frasePersonalizada = `Olá, ${nomePessoa}! Você tem ${idadePessoa} anos e torce para o ${timeFavorito}!`;
+
+    res.status(200).json({
+      status: "Sucesso",
+      mensagem: frasePersonalizada,
+    });
+  } catch (error) {
+    console.error("Erro na rota /mensagem:", error.message);
+    res.status(500).json({
+      error: "Erro Interno do Servidor",
+      detalhe: error.message,
+    });
+  }
+});
+
 app.listen(PORT, () => {
-    console.log(`Server rodando na: http://localhost:${PORT}`);
-})
+  console.log(` Servidor rodando no http://localhost:${PORT}`);
+});
