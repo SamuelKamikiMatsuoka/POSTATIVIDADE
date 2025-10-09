@@ -12,13 +12,13 @@ app.post("/mensagem", (req, res) => {
       return res.status(400).json({
         error: "Dados Incompletos",
         mensagem:
-          'Por favor, envie "nomePessoa", "idadePessoa" e "timeFavorito" no corpo da requisição.',
+          'Por favor envie "nomePessoa", "idadePessoa" e "timeFavorito" no corpo da requisição.',
       });
     }
 
     if ( isNaN(idadePessoa)  || idadePessoa < 0) {
       return res.status(400).json({
-        error: "Tipo de Dado Inválido",
+        error: "tipo de dado não valido",
         mensagem: 'O campo "idadePessoa" deve ser um número positivo.',
       });
     }
