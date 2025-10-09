@@ -25,7 +25,7 @@ app.post("/mensagem", (req, res) => {
 
    
 
-    res.status(200).json({
+    res.status(201).json({
       status: "Sucesso",
       mensagem:`Olá, ${nomePessoa}! Você tem ${idadePessoa} anos e torce para o ${timeFavorito}!`
     });
@@ -41,3 +41,15 @@ app.post("/mensagem", (req, res) => {
 app.listen(PORT, () => {
   console.log(` Servidor rodando no http://localhost:${PORT}`);
 });
+
+
+
+
+
+
+
+
+
+
+
+
